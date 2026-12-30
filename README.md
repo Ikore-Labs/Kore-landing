@@ -42,11 +42,6 @@ The waitlist disappears, the home page opens with "The market is open", and `kor
 
 To look at the launch version early: `VITE_LAUNCH=1 npm run dev`
 
-## Before you publish
-
-- Replace the photos in `public/img` with your originals, keeping the same names: `toluwanimi.webp`, `samuel.webp`, `opeyemi.webp`, `adeyemi.webp`, `kofi.webp`. The ones here came from screenshots.
-- Ask your lawyer to check section 6 of the Terms against the delivery code promise on the home page. They do not match yet.
-
 ## Working on the code
 
 Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`...). Each commit runs Oxlint and Prettier.
