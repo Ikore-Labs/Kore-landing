@@ -35,3 +35,6 @@ next-env.d.ts
 repo_summary.md
 
 
+
+# Server build used only while prerendering
+.ssr

@@ -1,0 +1,333 @@
+{
+  "title": "Privacy Policy",
+  "meta": [
+    "Last Updated: July 1st, 2026",
+    "Version: 2.0",
+    "Compliant with: NDPA 2023 (Nigeria)"
+  ],
+  "intro": "This Privacy Policy (\"Policy\") describes how IKORE LABS LTD (RC Number: 9614851), trading as Korè, a company incorporated in Nigeria under CAMA 2020, collects, uses, stores, and protects your personal data when you use our digital marketplace platform at kore.ng (\"the Platform\"). This Policy is issued in compliance with the Nigeria Data Protection Act 2023 (NDPA) and the regulations of the Nigeria Data Protection Commission (NDPC). By using the Platform, you consent to the collection and use of your personal data as described in this Policy.",
+  "outline": [
+    "Who We Are",
+    "Data We Collect",
+    "Lawful Basis",
+    "How We Use Data",
+    "Data Sharing",
+    "Data Retention",
+    "Your Rights",
+    "Data Security",
+    "Cookies & Tracking",
+    "Children's Privacy",
+    "Cross-Border Transfers",
+    "Third-Party Links",
+    "Marketing",
+    "Policy Updates",
+    "Contact & Complaints"
+  ],
+  "sections": [
+    {
+      "t": "Who We Are (Data Controller)",
+      "b": [
+        [
+          "p",
+          "For the purposes of the Nigeria Data Protection Act 2023, the Data Controller responsible for your personal data is:"
+        ],
+        [
+          "addr",
+          [
+            "IKORE LABS LTD (Trading as Korè)",
+            "RC Number: 9614851",
+            "Address: 65, BQ Soweto UCH, Ibadan, Oyo State, Federal Republic of Nigeria",
+            "Data Protection Email: privacy@kore.ng"
+          ]
+        ],
+        [
+          "p",
+          "We are registered with the Nigeria Data Protection Commission (NDPC) as a Data Controller. Our Data Protection Officer (DPO) can be reached at privacy@kore.ng."
+        ]
+      ]
+    },
+    {
+      "t": "Personal Data We Collect",
+      "b": [
+        [
+          "p",
+          "We collect personal data only where it is necessary for a legitimate purpose. The categories of personal data we collect include:"
+        ],
+        ["h", "2.1 Data You Provide Directly"],
+        [
+          "ul",
+          [
+            "Full legal name and username;",
+            "Email address and phone number (including WhatsApp number);",
+            "Residential or business address;",
+            "National Identification Number (NIN) or Bank Verification Number (BVN), for Seller identity verification only;",
+            "CAC business registration number (Sellers);",
+            "Bank account details (for payment disbursement to Sellers);",
+            "Product listings, descriptions, and photographs submitted by Sellers;",
+            "Communications sent to us via email, WhatsApp, or the Platform's messaging system; and",
+            "Dispute submissions, including photographs and written descriptions."
+          ]
+        ],
+        ["h", "2.2 Data Collected Automatically"],
+        [
+          "ul",
+          [
+            "IP address and approximate location;",
+            "Device type, operating system, and browser information;",
+            "Pages visited, time spent on the Platform, and click-through data;",
+            "Transaction history (orders placed, completed, or disputed);",
+            "Session identifiers and authentication tokens; and",
+            "Cookies and similar tracking technologies (see Section 9)."
+          ]
+        ],
+        ["h", "2.3 Data from Third Parties"],
+        [
+          "ul",
+          [
+            "Payment confirmation data from our payment processors (Paystack, Flutterwave);",
+            "Delivery status data from logistics integration partners; and",
+            "Identity verification results from third-party KYC providers."
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "Lawful Basis for Processing",
+      "b": [
+        [
+          "p",
+          "Under the NDPA 2023, we process your personal data on the following lawful bases:"
+        ],
+        [
+          "ul",
+          [
+            "Contract Performance: Processing necessary to fulfil the contract between you and Korè (account creation, transaction processing, payment coordination, dispute resolution).",
+            "Consent: Where you have freely given specific, informed, and unambiguous consent (e.g., marketing communications, optional analytics).",
+            "Legal Obligation: Where processing is required to comply with applicable Nigerian law (e.g., FIRS tax reporting, NDPC registration, EFCC/NFIU anti-money laundering requirements).",
+            "Legitimate Interests: Where necessary for our legitimate business interests (fraud prevention, Platform security, product improvement), provided these interests are not overridden by your rights and freedoms."
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "How We Use Your Personal Data",
+      "b": [
+        ["p", "We use your personal data for the following purposes:"],
+        [
+          "ul",
+          [
+            "Account Management: Creating, verifying, and maintaining your account;",
+            "Transaction Processing: Processing orders, coordinating secure payment processing, and facilitating refunds where applicable;",
+            "Identity Verification: Verifying the identity and credentials of Sellers to maintain a trusted marketplace;",
+            "Dispute Resolution: Reviewing evidence and facilitating resolution of disputes between Buyers and Sellers;",
+            "Platform Improvement: Analysing usage data to improve features, performance, and user experience;",
+            "Communications: Sending transactional notifications (order confirmations, payment receipts, dispute updates) and, with your consent, promotional communications;",
+            "Security and Fraud Prevention: Detecting, investigating, and preventing fraudulent transactions, account takeovers, and prohibited conduct;",
+            "Legal Compliance: Meeting our obligations under Nigerian law, including FIRS tax reporting, anti-money laundering (AML) obligations under the Money Laundering Prevention and Prohibition Act 2022, and data protection compliance under the NDPA 2023; and",
+            "Customer Support: Responding to enquiries, complaints, and support requests."
+          ]
+        ]
+      ]
+    },
+    {
+      "t": "Data Sharing and Third-Party Disclosure",
+      "b": [
+        [
+          "p",
+          "We do not sell your personal data to any third party. We may share your personal data with the following categories of third parties only where necessary and on a need-to-know basis:"
+        ],
+        [
+          "ul",
+          [
+            "Payment Processors: Paystack and/or licensed Nigerian payment partners, for the processing of marketplace payments, split settlements, and refunds. These processors are bound by their own privacy policies and applicable CBN regulations;",
+            "Logistics Partners: Third-party delivery companies integrated into the Platform, who receive the delivery address and order details necessary to complete a delivery;",
+            "Identity Verification Providers: Third-party KYC providers used to verify Seller identities, who receive only the minimum data necessary for verification;",
+            "Cloud Service Providers: Infrastructure providers (including Supabase and cloud hosting services) that host the Platform and its data, who process data under appropriate data processing agreements;",
+            "Legal and Regulatory Authorities: Where required by Nigerian law, court order, or regulatory authority (including NDPC, FIRS, EFCC, NFIU, or law enforcement), we may disclose personal data without prior notice to you; and",
+            "Professional Advisors: Legal counsel, accountants, and auditors, subject to professional confidentiality obligations."
+          ]
+        ],
+        [
+          "p",
+          "Where we share data with any third party acting as a Data Processor on our behalf, we ensure a data processing agreement is in place that requires them to protect your data in accordance with the NDPA 2023."
+        ]
+      ]
+    },
+    {
+      "t": "Data Retention",
+      "b": [
+        [
+          "p",
+          "We retain your personal data only for as long as necessary to fulfil the purposes for which it was collected, or as required by Nigerian law. Our standard retention periods are as follows:"
+        ],
+        [
+          "table",
+          [
+            ["Data Category", "Retention Period"],
+            [
+              "Account information",
+              "Duration of account + 3 years after closure"
+            ],
+            [
+              "Transaction records",
+              "7 years (FIRS tax compliance requirement)"
+            ],
+            ["Payment data", "5 years (CBN / AML compliance)"],
+            ["Dispute records", "3 years from resolution date"],
+            ["Identity verification data", "5 years from last transaction"],
+            ["Communications / support logs", "2 years"],
+            [
+              "Marketing consent records",
+              "Until consent is withdrawn + 1 year"
+            ],
+            ["Usage and analytics data", "13 months (rolling)"]
+          ]
+        ],
+        [
+          "p",
+          "After the applicable retention period, your data will be securely deleted or anonymised so that it can no longer be associated with you."
+        ]
+      ]
+    },
+    {
+      "t": "Your Rights Under the NDPA 2023",
+      "b": [
+        [
+          "p",
+          "Under the Nigeria Data Protection Act 2023, you have the following rights with respect to your personal data:"
+        ],
+        [
+          "ul",
+          [
+            "Right of Access: You may request a copy of all personal data we hold about you;",
+            "Right to Rectification: You may request that inaccurate or incomplete personal data be corrected;",
+            "Right to Erasure (\"Right to be Forgotten\"): You may request deletion of your personal data, subject to our legal retention obligations;",
+            "Right to Restriction of Processing: You may request that we restrict the processing of your data in certain circumstances;",
+            "Right to Data Portability: You may request your personal data in a structured, commonly used, machine-readable format;",
+            "Right to Object: You may object to processing based on legitimate interests or for direct marketing purposes; and",
+            "Right to Withdraw Consent: Where processing is based on consent, you may withdraw your consent at any time without affecting the lawfulness of prior processing."
+          ]
+        ],
+        [
+          "p",
+          "To exercise any of these rights, please submit a written request to privacy@kore.ng. We will respond within 30 days of receiving a verifiable request. You also have the right to lodge a complaint with the Nigeria Data Protection Commission (NDPC) at ndpc.gov.ng if you believe your rights have been violated."
+        ]
+      ]
+    },
+    {
+      "t": "Data Security",
+      "b": [
+        [
+          "p",
+          "We implement appropriate technical and organisational security measures to protect your personal data against unauthorised access, disclosure, alteration, or destruction. These measures include:"
+        ],
+        [
+          "ul",
+          [
+            "Encryption of data in transit using TLS/SSL protocols;",
+            "Encryption of sensitive data at rest;",
+            "Role-based access controls limiting staff access to personal data on a need-to-know basis;",
+            "Regular security assessments and vulnerability testing;",
+            "Secure cloud infrastructure with automated backups; and",
+            "Staff training on data protection and security practices."
+          ]
+        ],
+        [
+          "p",
+          "In the event of a personal data breach that is likely to result in a high risk to your rights and freedoms, we will notify you and the NDPC within 72 hours of becoming aware of the breach, as required by the NDPA 2023."
+        ]
+      ]
+    },
+    {
+      "t": "Cookies and Tracking",
+      "b": [
+        [
+          "p",
+          "The Platform uses cookies and similar tracking technologies to improve your experience. We use the following types of cookies:"
+        ],
+        [
+          "ul",
+          [
+            "Essential Cookies: Required for the Platform to function (authentication, session management, cart/checkout state). Cannot be disabled.",
+            "Analytics Cookies: Used to understand how Users interact with the Platform (pages visited, time on site, error tracking). Used with your consent.",
+            "Preference Cookies: Store your settings and preferences (language, notification preferences). Used with your consent."
+          ]
+        ],
+        [
+          "p",
+          "You may manage your cookie preferences through your browser settings or through our cookie consent banner. Disabling non-essential cookies will not affect your ability to use core Platform features."
+        ]
+      ]
+    },
+    {
+      "t": "Children's Privacy",
+      "b": [
+        [
+          "p",
+          "The Korè Platform is not directed at children under the age of 18. We do not knowingly collect personal data from persons under 18. If we become aware that we have collected personal data from a minor without verifiable parental consent, we will take immediate steps to delete that information. If you believe we may have collected data from a minor, please contact us at privacy@kore.ng."
+        ]
+      ]
+    },
+    {
+      "t": "Cross-Border Data Transfers",
+      "b": [
+        [
+          "p",
+          "Where we transfer personal data outside Nigeria (for example, to cloud infrastructure providers or payment processors with servers outside Nigeria), we ensure that such transfers comply with the NDPA 2023. We transfer data only to countries or organisations that provide an adequate level of data protection, or where appropriate safeguards (such as data transfer agreements) are in place."
+        ]
+      ]
+    },
+    {
+      "t": "Third-Party Links",
+      "b": [
+        [
+          "p",
+          "The Platform may contain links to third-party websites or services (including logistics partners, payment processors, and social media platforms). This Privacy Policy applies only to the Korè Platform. We are not responsible for the privacy practices of any third-party websites. We encourage you to review the privacy policies of any external sites you visit."
+        ]
+      ]
+    },
+    {
+      "t": "Marketing Communications",
+      "b": [
+        [
+          "p",
+          "With your consent, we may send you promotional emails, SMS, or WhatsApp messages about new features, offers, or products on the Platform. You may opt out of marketing communications at any time by clicking \"Unsubscribe\" in any email, or by contacting us at info@kore.ng. Opting out of marketing communications will not affect transactional notifications (such as order confirmations and payment receipts), which are necessary for the operation of your account."
+        ]
+      ]
+    },
+    {
+      "t": "Updates to This Policy",
+      "b": [
+        [
+          "p",
+          "We may update this Privacy Policy from time to time to reflect changes in our practices, technology, or applicable law. Where changes are material, we will notify you by email or through a prominent notice on the Platform at least 14 days before the updated Policy takes effect. Your continued use of the Platform after the effective date of any updated Policy constitutes your acceptance of the revised Policy."
+        ]
+      ]
+    },
+    {
+      "t": "Contact and Complaints",
+      "b": [
+        [
+          "p",
+          "For any privacy-related enquiries, requests to exercise your rights, or complaints, please contact:"
+        ],
+        [
+          "addr",
+          [
+            "Data Protection Officer",
+            "IKORE LABS LTD (Trading as Korè)",
+            "RC Number: 9614851",
+            "Address: 65, BQ Soweto UCH, Ibadan, Oyo State, Federal Republic of Nigeria",
+            "Privacy: privacy@kore.ng",
+            "General: info@kore.ng",
+            "WhatsApp: +234 902 120 4151"
+          ]
+        ],
+        [
+          "p",
+          "You also have the right to complain to the Nigeria Data Protection Commission (NDPC) at ndpc.gov.ng."
+        ]
+      ]
+    }
+  ]
+}
