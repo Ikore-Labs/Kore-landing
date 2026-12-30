@@ -8,7 +8,9 @@ import {
 import { AnalyticsErrorBoundary } from './analytics/ErrorBoundary'
 import { useAnalytics } from './analytics/useAnalytics'
 import { Accent, Crop, LivingWeave, Logo } from './art.jsx'
-import { A, TITLES, useRoute } from './route.jsx'
+import { A, titleOf, useRoute } from './route.jsx'
+import { ABOUT, FAQ } from './faq.js'
+import { Facts, Intro, Missing } from './guides.jsx'
 import { Apps, GetPage, JOIN, LAUNCHED, LaunchHero } from './launch.jsx'
 import { Legal, People, Story } from './pages.jsx'
 import { Drive, DriveBand } from './drive.jsx'
@@ -293,43 +295,6 @@ const DOORS = [
     ],
     b: 'Buy for my kitchen'
   }
-]
-
-const FAQ = [
-  [
-    'When can I use Korè?',
-    LAUNCHED
-      ? 'Now, in Lagos and Ogun. More areas will follow.'
-      : 'The app is built. We start in Lagos and Ogun. Join the waitlist and we will tell you the moment your area opens.'
-  ],
-  ...(LAUNCHED
-    ? [
-        [
-          'Do I have to download the app?',
-          'No. You can buy and sell in your browser, on a phone or a computer. Download the app if you want Korè on your home screen.'
-        ]
-      ]
-    : []),
-  [
-    'What does it cost?',
-    'Joining and browsing is free. Buyers see the food price, delivery fee and platform fee before they pay. Sellers pay a small commission, and only on completed orders.'
-  ],
-  [
-    'How do I know the food is fresh?',
-    'Every listing carries a freshness label from the supplier: Fresh, Normal, Urgent or Clearance. And you check the food yourself before you share your delivery code.'
-  ],
-  [
-    'Can I buy small quantities?',
-    'Yes. Households buy in small amounts and businesses buy in bulk, in the same app. Sellers can serve both.'
-  ],
-  [
-    'What if there is a problem?',
-    'Do not share your code. Report it in the app with photos and our team will handle it. The seller cannot withdraw the money while it is being sorted out, and a disputed order can be refunded.'
-  ],
-  [
-    'When do sellers get paid?',
-    'You see each payment straight away. You can withdraw it to your bank account once the buyer has checked the food and confirmed delivery.'
-  ]
 ]
 
 const TEAM = [
@@ -622,11 +587,11 @@ function Footer() {
         <div className="cols">
           <div>
             <h2>Korè</h2>
-            <A to="#how">How it works</A>
-            <A to="#sellers">For farmers and sellers</A>
-            <A to="#kitchens">For kitchens</A>
+            <A to="how-it-works">How it works</A>
+            <A to="sell">For farmers and sellers</A>
+            <A to="buy">For homes and kitchens</A>
             <A to="drive">For drivers</A>
-            <A to="#questions">Questions</A>
+            <A to="faq">Questions</A>
           </div>
           <div>
             <h2>Company</h2>
@@ -681,6 +646,68 @@ const WHY = [
   ]
 ]
 
+const Answers = ({ list }) =>
+  list.map(([q, a], i) => (
+    <details key={q} open={i === 0}>
+      <summary>
+        {q}
+        <Accent />
+      </summary>
+      <p>{a}</p>
+    </details>
+  ))
+
+function Questions() {
+  return (
+    <section className="faq cream">
+      <div className="in two">
+        <div>
+          <h2>Good questions.</h2>
+          <p className="lead ask">Still unsure? Ask a real person.</p>
+          <a className="btn dark" href={CONFIG.whatsapp}>
+            Chat on WhatsApp
+          </a>
+        </div>
+        <div>
+          <Answers list={[...ABOUT, ...FAQ]} />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Door({ d, setRole }) {
+  return (
+    <section id={d.id} className={`door ${d.c}`}>
+      <div className="in two">
+        <div className="cut">
+          <img
+            src={img(d.i)}
+            alt={d.a}
+            width="1000"
+            height="855"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <h2>{d.t}</h2>
+          <ul>
+            {d.l.map((x) => (
+              <li key={x}>
+                <Accent />
+                {x}
+              </li>
+            ))}
+          </ul>
+          <A className="btn dark" to={JOIN.to} onClick={() => setRole(d.r)}>
+            {d.b}
+          </A>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Home({ role, setRole }) {
   const { trackCTA } = useAnalytics()
   const hero = (name, to) =>
@@ -723,33 +750,7 @@ function Home({ role, setRole }) {
       <Steps />
       <Code />
       {DOORS.map((d) => (
-        <section key={d.id} id={d.id} className={`door ${d.c}`}>
-          <div className="in two">
-            <div className="cut">
-              <img
-                src={img(d.i)}
-                alt={d.a}
-                width="1000"
-                height="855"
-                loading="lazy"
-              />
-            </div>
-            <div>
-              <h2>{d.t}</h2>
-              <ul>
-                {d.l.map((x) => (
-                  <li key={x}>
-                    <Accent />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <A className="btn dark" to={JOIN.to} onClick={() => setRole(d.r)}>
-                {d.b}
-              </A>
-            </div>
-          </div>
-        </section>
+        <Door key={d.id} d={d} setRole={setRole} />
       ))}
       <DriveBand />
       <section className="waste green">
@@ -805,15 +806,7 @@ function Home({ role, setRole }) {
             </a>
           </div>
           <div>
-            {FAQ.map(([q, a], i) => (
-              <details key={q} open={i === 0}>
-                <summary>
-                  {q}
-                  <Accent />
-                </summary>
-                <p>{a}</p>
-              </details>
-            ))}
+            <Answers list={FAQ} />
           </div>
         </div>
       </section>
@@ -852,7 +845,7 @@ export default function App({ page: first }) {
   const [role, setRole] = useState('household')
   const { page, anchor, n } = route
   useEffect(() => {
-    document.title = TITLES[page][0]
+    document.title = titleOf(page)[0]
     if (!n && !anchor) return
     const el = anchor && document.getElementById(anchor)
     if (el) el.scrollIntoView()
@@ -860,13 +853,41 @@ export default function App({ page: first }) {
   }, [route])
   return (
     <AnalyticsErrorBoundary>
-      <AnalyticsProvider path={`/${page}`} title={TITLES[page][0]}>
+      <AnalyticsProvider path={`/${page}`} title={titleOf(page)[0]}>
         <a className="skip" href="#main">
           Skip to content
         </a>
         <Header page={page} />
         <main id="main" key={page}>
           {page === '' && <Home role={role} setRole={setRole} />}
+          {page === 'how-it-works' && (
+            <>
+              <Intro page={page} />
+              <Steps />
+              <Code />
+            </>
+          )}
+          {page === 'sell' && (
+            <>
+              <Intro page={page} />
+              <Door d={DOORS[0]} setRole={setRole} />
+              <Facts page={page} />
+            </>
+          )}
+          {page === 'buy' && (
+            <>
+              <Intro page={page} />
+              <Door d={DOORS[1]} setRole={setRole} />
+              <Facts page={page} />
+            </>
+          )}
+          {page === 'faq' && (
+            <>
+              <Intro page={page} />
+              <Questions />
+            </>
+          )}
+          {page === 'missing' && <Missing />}
           {page === 'get' && <GetPage />}
           {page === 'drive' && <Drive />}
           {page === 'story' && <Story />}

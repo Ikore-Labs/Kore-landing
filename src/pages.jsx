@@ -309,7 +309,7 @@ export function Story() {
 
 /* ---------- Team ---------- */
 
-const FOLK = [
+export const FOLK = [
   {
     c: 'gold',
     i: 'toluwanimi.webp',

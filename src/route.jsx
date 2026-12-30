@@ -1,26 +1,44 @@
 import { useEffect, useState } from 'react'
 import { CONFIG } from './config.js'
 
-// Small router. Normal build: /drive, /story, /team, /privacy, /terms.
+// Small router. Normal build: every page in TITLES has its own address, such as /drive.
 // Preview build (VITE_HASH=1): the same pages as #story, #team and so on.
 export const HASH = import.meta.env.VITE_HASH === '1'
 export const LAUNCHED = CONFIG.launched || import.meta.env.VITE_LAUNCH === '1'
+const SOON = LAUNCHED ? '' : ' Join the waitlist.'
+// Each page's title and description, as shown in search results.
 export const TITLES = {
   '': [
-    'Korè: fresh food, straight from the farm',
-    'Buy fresh produce straight from Nigerian farms. One cart, several farms, live tracking, and a delivery code you only share after you check your food.'
+    'Korè | Fresh food straight from Nigerian farms',
+    `Korè (Kore) is a Nigerian online marketplace for fresh farm produce. Fill one cart from several farms and follow it live to your gate.${SOON}`
+  ],
+  'how-it-works': [
+    'How it works: order fresh farm produce | Korè',
+    'Pick your food, mix farms in one cart, pay online, watch it travel and check it at your gate. See how ordering on Korè works.'
+  ],
+  sell: [
+    'Sell farm produce online in Nigeria | Korè',
+    `Farmers, wholesalers and traders: set your own price and sell to homes, restaurants and shops. Joining Korè is free.${SOON}`
+  ],
+  buy: [
+    'Buy fresh farm produce online in Nigeria | Korè',
+    `Tomatoes, peppers, yams, grains and more, straight from Nigerian farms. Buy small or in bulk, starting in Lagos and Ogun.${SOON}`
+  ],
+  faq: [
+    'Questions and answers | Korè',
+    'What Korè costs, where it works, how fresh the food is, when sellers get paid and what to do if something goes wrong.'
+  ],
+  drive: [
+    'Deliver with your bike, keke, van or truck | Korè',
+    'Deliver fresh food with your bike, keke, van or truck. Sign up as a Korè delivery partner in Lagos and Ogun.'
   ],
   story: [
     'Our story | Korè',
     'Why two Nigerian engineers are building Korè, and how direct trade between farms and kitchens can cut food waste.'
   ],
   team: [
-    'Team | Korè',
-    'Meet the people building Korè, and find out how to join them.'
-  ],
-  drive: [
-    'Drive with Korè',
-    'Deliver fresh food with your bike, keke, van or truck. Sign up as a Korè delivery partner in Lagos and Ogun.'
+    'Team and careers | Korè',
+    'Meet the founders and designer building Korè, the Nigerian farm produce marketplace, and find out how to join them.'
   ],
   privacy: [
     'Privacy policy | Korè',
@@ -32,11 +50,12 @@ export const TITLES = {
   ],
   ...(LAUNCHED && {
     get: [
-      'Get Korè on your phone or the web',
+      'Get the Korè app for iPhone, Android or web | Korè',
       'Download Korè for iPhone or Android, or open it in your browser. Buy fresh food or sell your harvest.'
     ]
   })
 }
+export const titleOf = (page) => TITLES[page] || ['Page not found | Korè', '']
 // Sections that live on a page other than the home page.
 const HOME_OF = {
   origin: 'story',
@@ -56,8 +75,11 @@ export function parse(to) {
   return { page: to in TITLES ? to : '', anchor: '' }
 }
 const pathPage = () => {
-  const p = location.pathname.split('/').filter(Boolean)[0] || ''
-  return p in TITLES ? p : ''
+  const parts = location.pathname
+    .split('/')
+    .filter((p) => p && p !== 'index.html')
+  if (!parts.length) return ''
+  return parts.length === 1 && parts[0] in TITLES ? parts[0] : 'missing'
 }
 export function here() {
   const h = decodeURIComponent(location.hash.slice(1))

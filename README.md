@@ -1,6 +1,6 @@
 # Korè website
 
-React site, built with Vite. Pages: home, `/drive`, `/story`, `/team`, `/privacy`, `/terms`, and `/get` after launch.
+React site, built with Vite. Pages: home, `/how-it-works`, `/sell`, `/buy`, `/faq`, `/drive`, `/story`, `/team`, `/privacy`, `/terms`, and `/get` after launch.
 
 ## Run it
 
@@ -22,6 +22,13 @@ The driver form on `/drive` opens WhatsApp with the details already written. To 
 ## Analytics and cookies
 
 Firebase Analytics starts only after a visitor accepts cookies. The code is in `src/analytics` and the banner in `src/components/analytics`. It needs these in Vercel: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` and `VITE_FIREBASE_MEASUREMENT_ID`.
+
+## Search engines
+
+- Page titles and descriptions: `TITLES` in `src/route.jsx`. A page added there also joins the sitemap.
+- Company details, people and questions for Google: `src/seo.js`. The build writes them into every page.
+- The site's address for search engines is `https://www.kore.ng`, because `kore.ng` redirects there.
+- Old or guessed addresses, such as `/about`, are redirected in `vercel.json`. Anything else gets a real 404 page.
 
 ## Launch day: the download version
 
@@ -48,7 +55,7 @@ Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`...). Each 
 
 ## Change the words
 
-- Home: `src/App.jsx`. Story and Team: `src/pages.jsx`. Launch screens: `src/launch.jsx`. Drivers: `src/drive.jsx`.
+- Home: `src/App.jsx`. Story and Team: `src/pages.jsx`. Launch screens: `src/launch.jsx`. Drivers: `src/drive.jsx`. How it works, Sell and Buy: `src/guides.jsx`. Questions: `src/faq.js`.
 - Terms and Privacy: `src/content`. The wording is copied exactly from your live site, version 2.0.
 - Colours and layout: `src/styles.css`, `src/pages.css`, `src/launch.css`.
 

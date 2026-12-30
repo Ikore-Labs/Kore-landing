@@ -33,7 +33,7 @@ const TRIP = [
     'They check the food, then give you a code. Enter it and the trip is complete.'
   ]
 ]
-const ASK = [
+export const ASK = [
   [
     'How much does a trip pay?',
     'Korè works out the price for you, from the distance of the route and the weight of the load.'

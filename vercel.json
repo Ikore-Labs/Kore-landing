@@ -1,3 +1,23 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/story", "permanent": true },
+    { "source": "/careers", "destination": "/team", "permanent": true },
+    { "source": "/faqs", "destination": "/faq", "permanent": true },
+    { "source": "/sellers", "destination": "/sell", "permanent": true },
+    { "source": "/farmers", "destination": "/sell", "permanent": true },
+    { "source": "/buyers", "destination": "/buy", "permanent": true },
+    { "source": "/kitchens", "destination": "/buy", "permanent": true },
+    { "source": "/drivers", "destination": "/drive", "permanent": true },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    }
+  ]
 }

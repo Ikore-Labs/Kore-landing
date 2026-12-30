@@ -80,6 +80,12 @@
   justify-self: center;
   margin-block: -20px -34%;
 }
+.open .row {
+  margin-top: 36px;
+}
+.why .more {
+  margin-top: 32px;
+}
 .open.short {
   padding-block: clamp(48px, 6vw, 88px);
 }
