@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node check.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node prerender.mjs",
+    "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "prepare": "husky"
@@ -18,11 +18,15 @@
   "devDependencies": {
     "@commitlint/cli": "^19.7.1",
     "@commitlint/config-conventional": "^19.7.1",
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.4.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.4.3",
     "oxlint": "^1.71.0",
     "prettier": "^3.5.1",
+    "typescript": "~6.0.2",
     "vite": "^8.4.6"
   },
   "lint-staged": {
