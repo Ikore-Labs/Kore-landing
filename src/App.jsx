@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONFIG } from './config.js'
 import { sendSignup, signupCounts } from './signup.js'
+import {
+  AnalyticsProvider,
+  useAnalyticsContext
+} from './analytics/AnalyticsProvider'
+import { AnalyticsErrorBoundary } from './analytics/ErrorBoundary'
+import { useAnalytics } from './analytics/useAnalytics'
 import { Accent, Crop, LivingWeave, Logo } from './art.jsx'
 import { A, TITLES, useRoute } from './route.jsx'
 import { Apps, GetPage, JOIN, LAUNCHED, LaunchHero } from './launch.jsx'
@@ -371,19 +377,66 @@ function Joined() {
 function Join({ role, setRole }) {
   const [state, setState] = useState('')
   const [note, setNote] = useState('')
+  const { trackWaitlist, trackError } = useAnalytics()
+  const seen = useRef(new Set())
+  const once = (stage, params) => {
+    if (seen.current.has(stage)) return
+    seen.current.add(stage)
+    trackWaitlist(stage, params)
+  }
+  const focus = (e) => {
+    if (e.target.type === 'radio' || e.target.tagName !== 'INPUT') return
+    once('started', { source: 'waitlist_form' })
+    if (e.target.name === 'name') once('name_entered')
+    if (e.target.name === 'email') once('email_entered')
+  }
+  const attempt = () =>
+    trackWaitlist('submission_attempt', { button_location: 'join', role })
+  // The browser reports every invalid field, so count one failed try per click.
+  const failing = useRef(false)
+  const invalid = () => {
+    if (failing.current) return
+    failing.current = true
+    setTimeout(() => {
+      failing.current = false
+    })
+    attempt()
+    trackWaitlist('validation_error', {
+      role,
+      error_message: 'Validation failed'
+    })
+  }
   const submit = async (e) => {
     e.preventDefault()
     const form = e.currentTarget
     const d = Object.fromEntries(new FormData(form))
+    attempt()
     if (CONFIG.signupUrl) {
       setState('wait')
       try {
         const r = await sendSignup({ role, ...d })
         setNote(r.message || '')
         setState(r.success ? 'ok' : 'no')
-        if (r.success) form.reset()
-      } catch {
+        if (r.success) {
+          trackWaitlist('submission_success', { role, email: d.email })
+          seen.current.clear()
+          form.reset()
+        } else {
+          trackWaitlist(
+            /already|duplicate/i.test(r.message)
+              ? 'duplicate_email'
+              : 'submission_failed',
+            { role, error_message: r.message }
+          )
+        }
+      } catch (err) {
         setState('bad')
+        trackWaitlist('server_error', { role, error_message: err.message })
+        trackError({
+          message: err.message || 'Waitlist submission failed',
+          stack: err.stack,
+          error_type: 'waitlist_api_error'
+        })
       }
       return
     }
@@ -421,7 +474,7 @@ function Join({ role, setRole }) {
           <Joined />
           <Crop name="tomato" />
         </div>
-        <form onSubmit={submit}>
+        <form onSubmit={submit} onFocus={focus} onInvalidCapture={invalid}>
           <fieldset>
             <legend>I am a</legend>
             {roles.map(([v, t]) => (
@@ -496,32 +549,48 @@ const NAV = [
   ['Questions', '#questions']
 ]
 
+const place = (to) => (to.startsWith('#') ? to : `/${to}`)
+
 function Header({ page }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
-  const links = NAV.map(([t, to]) => (
-    <A
-      key={t}
-      to={to}
-      onClick={close}
-      aria-current={to === page ? 'page' : undefined}
-    >
-      {t}
-    </A>
-  ))
+  const { trackCTA } = useAnalytics()
+  const go = (section, name, to) => {
+    trackCTA({ button_name: name, section, destination: place(to) })
+    close()
+  }
+  const links = (section) =>
+    NAV.map(([t, to]) => (
+      <A
+        key={t}
+        to={to}
+        onClick={() => go(section, t, to)}
+        aria-current={to === page ? 'page' : undefined}
+      >
+        {t}
+      </A>
+    ))
   return (
     <header className="nav">
       <div className="in">
         <A to="" aria-label="Korè home" onClick={close}>
           <Logo />
         </A>
-        <nav aria-label="Main">{links}</nav>
+        <nav aria-label="Main">{links('desktop_navigation')}</nav>
         {page === 'drive' ? (
-          <A className="btn small" to="#signup" onClick={close}>
+          <A
+            className="btn small"
+            to="#signup"
+            onClick={() => go('header', 'Sign up', '#signup')}
+          >
             Sign up
           </A>
         ) : (
-          <A className="btn small" to={JOIN.to} onClick={close}>
+          <A
+            className="btn small"
+            to={JOIN.to}
+            onClick={() => go('header', JOIN.text, JOIN.to)}
+          >
             {JOIN.text}
           </A>
         )}
@@ -538,13 +607,14 @@ function Header({ page }) {
         </button>
       </div>
       <nav id="menu" className="drawer" aria-label="Menu" hidden={!open}>
-        {links}
+        {links('mobile_navigation')}
       </nav>
     </header>
   )
 }
 
 function Footer() {
+  const { openSettings } = useAnalyticsContext()
   return (
     <footer className="green">
       <div className="in">
@@ -565,6 +635,9 @@ function Footer() {
             <A to="#careers">Careers</A>
             <A to="privacy">Privacy policy</A>
             <A to="terms">Terms and conditions</A>
+            <button type="button" onClick={openSettings}>
+              Cookie settings
+            </button>
           </div>
           <div>
             <h2>Talk to us</h2>
@@ -609,6 +682,9 @@ const WHY = [
 ]
 
 function Home({ role, setRole }) {
+  const { trackCTA } = useAnalytics()
+  const hero = (name, to) =>
+    trackCTA({ button_name: name, section: 'hero', destination: place(to) })
   return (
     <>
       {LAUNCHED ? (
@@ -624,10 +700,18 @@ function Home({ role, setRole }) {
                 before anyone gets paid.
               </p>
               <div className="row">
-                <A className="btn" to={JOIN.to}>
+                <A
+                  className="btn"
+                  to={JOIN.to}
+                  onClick={() => hero(JOIN.text, JOIN.to)}
+                >
                   {JOIN.text}
                 </A>
-                <A className="btn line" to="#how">
+                <A
+                  className="btn line"
+                  to="#how"
+                  onClick={() => hero('See how it works', '#how')}
+                >
                   See how it works
                 </A>
               </div>
@@ -775,20 +859,22 @@ export default function App({ page: first }) {
     else scrollTo({ top: 0, behavior: 'instant' })
   }, [route])
   return (
-    <>
-      <a className="skip" href="#main">
-        Skip to content
-      </a>
-      <Header page={page} />
-      <main id="main" key={page}>
-        {page === '' && <Home role={role} setRole={setRole} />}
-        {page === 'get' && <GetPage />}
-        {page === 'drive' && <Drive />}
-        {page === 'story' && <Story />}
-        {page === 'team' && <People />}
-        {(page === 'privacy' || page === 'terms') && <Legal kind={page} />}
-      </main>
-      <Footer />
-    </>
+    <AnalyticsErrorBoundary>
+      <AnalyticsProvider path={`/${page}`} title={TITLES[page][0]}>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header page={page} />
+        <main id="main" key={page}>
+          {page === '' && <Home role={role} setRole={setRole} />}
+          {page === 'get' && <GetPage />}
+          {page === 'drive' && <Drive />}
+          {page === 'story' && <Story />}
+          {page === 'team' && <People />}
+          {(page === 'privacy' || page === 'terms') && <Legal kind={page} />}
+        </main>
+        <Footer />
+      </AnalyticsProvider>
+    </AnalyticsErrorBoundary>
   )
 }

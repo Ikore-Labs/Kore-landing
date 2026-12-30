@@ -479,8 +479,18 @@ address span:first-child,
   font-size: 17px;
   overflow-wrap: anywhere;
 }
-.cols a:hover {
+.cols a:hover,
+.cols button:hover {
   text-decoration: underline;
+}
+.cols button {
+  display: block;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
 }
 .fine {
   margin-top: 40px;

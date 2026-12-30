@@ -1,0 +1,213 @@
+.cookies,
+.cookies-box {
+  background: var(--c);
+  color: var(--g);
+  outline: none;
+}
+.cookies {
+  position: fixed;
+  z-index: 30;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: min(430px, calc(100vw - 24px));
+  padding: 26px 28px 18px;
+  border-radius: 32px;
+  box-shadow: 0 18px 50px #0f2c2059;
+  animation: cookies-in 0.5s var(--ease);
+}
+@keyframes cookies-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.cookies h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 27px;
+}
+.cookies h2 svg {
+  flex: none;
+  width: 28px;
+  color: var(--y);
+}
+.cookies p {
+  margin: 12px 0 18px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.cookies-row,
+.cookies-end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cookies-row .btn {
+  flex: 1 1 150px;
+}
+.cookies-link {
+  flex: none;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.cookies > .cookies-link {
+  display: block;
+  margin: 8px auto 0;
+}
+.cookies :focus-visible,
+.cookies-box :focus-visible {
+  outline-color: var(--m);
+}
+.cookies .btn:focus-visible,
+.cookies-box .btn:focus-visible {
+  outline-color: #fff;
+  outline-offset: -8px;
+}
+
+.cookies-back {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #0f2c20cc;
+}
+.cookies-box {
+  display: flex;
+  flex-direction: column;
+  width: min(600px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border-radius: 32px;
+  animation: cookies-in 0.4s var(--ease);
+}
+.cookies-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 32px 16px;
+}
+.cookies-top h2 {
+  font-size: clamp(30px, 5vw, 42px);
+}
+.cookies-list {
+  display: grid;
+  gap: 10px;
+  padding: 0 32px 20px;
+  overflow-y: auto;
+}
+.cookies-list p {
+  font-size: 16px;
+  line-height: 1.45;
+}
+.cookies-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: #19433214;
+}
+label.cookies-item {
+  cursor: pointer;
+}
+.cookies-item h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.cookies-item p {
+  font-size: 15px;
+}
+.cookies-item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cookies-always {
+  flex: none;
+  font-size: 15px;
+  font-weight: 800;
+}
+.cookies-switch {
+  flex: none;
+  width: 68px;
+  padding: 7px;
+  border-radius: 14px;
+  background: #19433240;
+  transition: background 0.2s;
+}
+.cookies-switch svg {
+  display: block;
+  width: 24px;
+  color: #fff;
+  transition:
+    transform 0.25s var(--ease),
+    color 0.2s;
+}
+input:checked + .cookies-switch {
+  background: var(--g);
+}
+input:checked + .cookies-switch svg {
+  color: var(--y);
+  transform: translateX(30px);
+}
+input:focus-visible + .cookies-switch {
+  outline: 3px solid var(--m);
+  outline-offset: 3px;
+}
+.cookies-end {
+  align-items: center;
+  padding: 16px 32px 24px;
+  border-top: 2px solid #19433214;
+}
+.cookies-end .cookies-link {
+  margin-left: auto;
+}
+@media (max-width: 860px) {
+  .cookies {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 22px 20px 12px;
+    border-radius: 26px;
+  }
+  .cookies h2 {
+    font-size: 24px;
+  }
+  .cookies .btn {
+    flex-basis: 130px;
+    padding-inline: 10px;
+  }
+  .cookies-top {
+    padding: 24px 20px 14px;
+  }
+  .cookies-list {
+    padding: 0 20px 16px;
+  }
+  .cookies-end {
+    padding: 14px 20px 16px;
+  }
+  .cookies-end .btn {
+    flex: 1 1 130px;
+    padding-inline: 10px;
+  }
+  .cookies-end .cookies-link {
+    margin: 0 auto;
+  }
+}

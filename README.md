@@ -19,6 +19,10 @@ The waitlist form sends name, email, phone, location and role to the Google Apps
 
 The driver form on `/drive` opens WhatsApp with the details already written. To collect drivers in a sheet instead, set `driverSignupUrl` in `src/config.js` to an address that accepts: role (always `driver`), vehicle, name, phone, location.
 
+## Analytics and cookies
+
+Firebase Analytics starts only after a visitor accepts cookies. The code is in `src/analytics` and the banner in `src/components/analytics`. It needs these in Vercel: `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID` and `VITE_FIREBASE_MEASUREMENT_ID`.
+
 ## Launch day: the download version
 
 In `src/config.js`:
