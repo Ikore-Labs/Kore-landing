@@ -1,0 +1,256 @@
+/* Drive with Korè */
+.veh {
+  display: block;
+  overflow: visible;
+  height: auto;
+}
+.wheels {
+  overflow: hidden;
+  background: #cde6da;
+  color: var(--g);
+  padding-top: clamp(64px, 8vw, 120px);
+}
+.wheels-top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 6vw, 96px);
+  align-items: end;
+}
+.wheels .btn {
+  margin-top: 24px;
+}
+.convoy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2%;
+  margin-top: clamp(40px, 6vw, 80px);
+}
+.convoy .veh {
+  margin-bottom: -1px;
+  flex: none;
+}
+.convoy .veh:nth-child(1) {
+  width: 16%;
+}
+.convoy .veh:nth-child(2) {
+  width: 17%;
+}
+.convoy .veh:nth-child(3) {
+  width: 26%;
+}
+.convoy .veh:nth-child(4) {
+  width: 35%;
+}
+.ride {
+  overflow: hidden;
+  padding-top: clamp(48px, 6vw, 88px);
+}
+.ride h1 {
+  font-size: clamp(56px, 9vw, 140px);
+}
+.ride .lead {
+  margin: 22px 0 28px;
+  color: #dce9e2;
+  min-height: 1.45em;
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.picks button {
+  min-height: 56px;
+  padding: 12px 28px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: #ffffff1f;
+  font-weight: 800;
+  font-size: 20px;
+  cursor: pointer;
+}
+.picks [aria-pressed='true'] {
+  background: var(--y);
+  color: var(--gd);
+}
+.street {
+  position: relative;
+  margin-top: clamp(28px, 4vw, 56px);
+  padding-bottom: 84px;
+}
+.street .veh {
+  width: min(var(--w), 86vw);
+  margin: 0 auto;
+  animation: arrive 1s var(--ease);
+}
+.street .bike {
+  --w: 440px;
+}
+.street .keke {
+  --w: 480px;
+}
+.street .van {
+  --w: 640px;
+}
+.street .truck {
+  --w: 860px;
+}
+.street .wh {
+  animation: roll 1s var(--ease);
+}
+@keyframes arrive {
+  from {
+    transform: translateX(-110vw);
+  }
+}
+@keyframes roll {
+  from {
+    transform: rotate(-1080deg);
+  }
+}
+.lane {
+  border-top: 10px solid var(--y);
+  display: flex;
+  gap: 90px;
+  padding-top: 26px;
+  color: var(--y);
+  margin-top: -4px;
+}
+.lane svg {
+  width: 38px;
+  flex: none;
+}
+.trip,
+.pay,
+.need {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.trip ol {
+  list-style: none;
+  margin: 52px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+.trip li svg {
+  width: 44px;
+  color: var(--y);
+  margin-bottom: 18px;
+}
+.trip h3,
+.papers h3 {
+  margin: 0 0 8px;
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.trip p {
+  line-height: 1.4;
+}
+.pay h2 {
+  max-width: 11em;
+}
+.sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(
+      0,
+      1.2fr
+    );
+  gap: 18px;
+  align-items: center;
+  margin: 48px 0 32px;
+}
+.sum p {
+  background: #ffffff80;
+  border-radius: 28px;
+  padding: 30px 28px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.sum b {
+  display: block;
+  font-weight: 800;
+  font-size: clamp(28px, 3.4vw, 50px);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+.sum i {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1;
+}
+.sum .out {
+  background: var(--g);
+  color: #fff;
+}
+.need .lead {
+  margin-top: 24px;
+  color: #dce9e2;
+}
+.papers {
+  background: var(--m);
+  color: var(--gd);
+  border-radius: 36px;
+  padding: clamp(26px, 4vw, 48px);
+}
+.papers ul {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  font-size: 21px;
+}
+.papers ul + h3 {
+  margin-top: 32px;
+}
+.papers li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.papers li svg {
+  width: 24px;
+  color: #fff;
+}
+.mine {
+  width: min(420px, 90%);
+  margin-top: 44px;
+}
+.join.gold .mine {
+  filter: none;
+}
+@media (max-width: 860px) {
+  .wheels-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trip ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 22px;
+  }
+  .sum {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .sum i {
+    text-align: center;
+    font-size: 40px;
+  }
+  .mine {
+    display: none;
+  }
+  .picks button {
+    flex: 1 1 40%;
+  }
+  .lane {
+    gap: 56px;
+  }
+}
+@media (max-width: 420px) {
+  .trip ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
