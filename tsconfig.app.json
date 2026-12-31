@@ -5,6 +5,7 @@
     "lib": ["ES2023", "DOM"],
     "module": "esnext",
     "types": ["vite/client", "node"],
+    "allowJs": true,
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 
@@ -24,9 +25,8 @@
 
     /* Path Aliases */
     "paths": {
-      "@/*": ["./src/*"],
-      "@lib/*": ["./lib/*"]
+      "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "lib"]
+  "include": ["src"]
 }

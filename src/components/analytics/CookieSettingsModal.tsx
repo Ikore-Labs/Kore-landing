@@ -1,6 +1,26 @@
 import { useState, useEffect, useRef } from 'react'
 import type { CookiePreferences } from '@/analytics/consent'
+import { Accent } from '@/art.jsx'
 import './CookieConsent.css'
+
+const OPTIONAL: [keyof Omit<CookiePreferences, 'necessary'>, string, string][] =
+  [
+    [
+      'analytics',
+      'Analytics',
+      'Helps us measure waitlist signups, page views, scroll depth, and interaction performance via Google Analytics 4.'
+    ],
+    [
+      'functional',
+      'Functional',
+      'Enables enhanced UI state persistence, scroll position restoration, and local preferences.'
+    ],
+    [
+      'marketing',
+      'Marketing',
+      'Enables campaign tracking and social platform integration insights.'
+    ]
+  ]
 
 interface CookieSettingsModalProps {
   isOpen: boolean
@@ -115,189 +135,76 @@ export default function CookieSettingsModal({
   }
 
   return (
-    <div
-      className="kore-cookie-modal-backdrop"
-      onClick={onClose}
-      role="presentation"
-    >
+    <div className="cookies-back" onClick={onClose} role="presentation">
       <div
         ref={modalRef}
-        className="kore-cookie-modal"
+        className="cookies-box"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="kore-cookie-modal-title"
-        aria-describedby="kore-cookie-modal-desc"
+        aria-labelledby="cookies-title"
+        aria-describedby="cookies-desc"
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="kore-cookie-modal__header">
-          <div className="kore-cookie-modal__title-group">
-            <span className="kore-cookie-card__badge">GDPR &amp; CCPA</span>
-            <h2
-              id="kore-cookie-modal-title"
-              className="kore-cookie-modal__title"
-            >
-              Cookie Preferences
-            </h2>
-          </div>
+        <div className="cookies-top">
+          <h2 id="cookies-title">Your cookies, your choice.</h2>
           <button
             type="button"
-            className="kore-cookie-modal__close"
+            className="cookies-link"
             onClick={onClose}
             aria-label="Close Cookie Preferences"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            Close
           </button>
         </div>
-
-        {/* Body */}
-        <div className="kore-cookie-modal__body">
-          <p id="kore-cookie-modal-desc" className="kore-cookie-modal__intro">
-            Manage your cookie settings below. Essential cookies are required to
-            run the site, while optional cookies help us improve user experience
-            and measure platform performance.
+        <div className="cookies-list">
+          <p id="cookies-desc">
+            Essential cookies are required to run the site. Optional cookies
+            help us improve user experience and measure platform performance.
           </p>
-
-          {/* 1. Necessary Cookies (Locked) */}
-          <div className="kore-cookie-row">
-            <div className="kore-cookie-row__info">
-              <div className="kore-cookie-row__title-line">
-                <span className="kore-cookie-row__name">Necessary Cookies</span>
-                <span className="kore-cookie-row__status-badge">
-                  Always Active
-                </span>
-              </div>
-              <p className="kore-cookie-row__desc">
+          <div className="cookies-item">
+            <div>
+              <h3>Necessary</h3>
+              <p>
                 Required for core navigation, layout rendering, security, and
-                accessibility. Cannot be disabled.
+                accessibility.
               </p>
             </div>
-            <div className="kore-cookie-row__switch-wrapper">
+            <span className="cookies-always">Always on</span>
+          </div>
+          {OPTIONAL.map(([key, name, text]) => (
+            <label key={key} className="cookies-item">
+              <div>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </div>
               <input
                 type="checkbox"
-                checked={true}
-                disabled={true}
-                className="kore-cookie-checkbox--disabled"
-                aria-label="Necessary Cookies (Always Active)"
+                role="switch"
+                checked={prefs[key]}
+                onChange={() => handleToggle(key)}
+                aria-label={`${name} cookies`}
               />
-            </div>
-          </div>
-
-          {/* 2. Analytics Cookies (GA4) */}
-          <div className="kore-cookie-row">
-            <div className="kore-cookie-row__info">
-              <div className="kore-cookie-row__title-line">
-                <span className="kore-cookie-row__name">
-                  Analytics Cookies (GA4)
-                </span>
-              </div>
-              <p className="kore-cookie-row__desc">
-                Helps us measure waitlist signups, page views, scroll depth, and
-                interaction performance via Google Analytics 4.
-              </p>
-            </div>
-            <div className="kore-cookie-row__switch-wrapper">
-              <label className="kore-switch">
-                <input
-                  type="checkbox"
-                  checked={prefs.analytics}
-                  onChange={() => handleToggle('analytics')}
-                  aria-label="Analytics Cookies"
-                />
-                <span className="kore-slider"></span>
-              </label>
-            </div>
-          </div>
-
-          {/* 3. Functional Cookies */}
-          <div className="kore-cookie-row">
-            <div className="kore-cookie-row__info">
-              <div className="kore-cookie-row__title-line">
-                <span className="kore-cookie-row__name">
-                  Functional Cookies
-                </span>
-              </div>
-              <p className="kore-cookie-row__desc">
-                Enables enhanced UI state persistence, scroll position
-                restoration, and local preferences.
-              </p>
-            </div>
-            <div className="kore-cookie-row__switch-wrapper">
-              <label className="kore-switch">
-                <input
-                  type="checkbox"
-                  checked={prefs.functional}
-                  onChange={() => handleToggle('functional')}
-                  aria-label="Functional Cookies"
-                />
-                <span className="kore-slider"></span>
-              </label>
-            </div>
-          </div>
-
-          {/* 4. Marketing Cookies */}
-          <div className="kore-cookie-row">
-            <div className="kore-cookie-row__info">
-              <div className="kore-cookie-row__title-line">
-                <span className="kore-cookie-row__name">Marketing Cookies</span>
-              </div>
-              <p className="kore-cookie-row__desc">
-                Enables campaign tracking and social platform integration
-                insights.
-              </p>
-            </div>
-            <div className="kore-cookie-row__switch-wrapper">
-              <label className="kore-switch">
-                <input
-                  type="checkbox"
-                  checked={prefs.marketing}
-                  onChange={() => handleToggle('marketing')}
-                  aria-label="Marketing Cookies"
-                />
-                <span className="kore-slider"></span>
-              </label>
-            </div>
-          </div>
+              <span className="cookies-switch">
+                <Accent />
+              </span>
+            </label>
+          ))}
         </div>
-
-        {/* Footer */}
-        <div className="kore-cookie-modal__footer">
+        <div className="cookies-end">
+          <button type="button" className="btn small" onClick={handleAcceptAll}>
+            Accept all
+          </button>
+          <button type="button" className="btn small dark" onClick={handleSave}>
+            Save choices
+          </button>
           <button
             type="button"
-            className="kore-cookie-btn kore-cookie-btn--text"
+            className="cookies-link"
             onClick={handleRejectAll}
           >
-            Reject All
+            Reject all
           </button>
-          <div className="kore-cookie-modal__footer-right">
-            <button
-              type="button"
-              className="kore-cookie-btn kore-cookie-btn--forest"
-              onClick={handleSave}
-            >
-              Save Preferences
-            </button>
-            <button
-              type="button"
-              className="kore-cookie-btn kore-cookie-btn--gold"
-              onClick={handleAcceptAll}
-            >
-              Accept All
-            </button>
-          </div>
         </div>
       </div>
     </div>

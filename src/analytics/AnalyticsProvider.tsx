@@ -41,24 +41,33 @@ const AnalyticsContext = createContext<AnalyticsContextType | undefined>(
   undefined
 )
 
+interface PageProps {
+  path: string
+  title: string
+}
+
 /**
- * Internal Active Hooks Activator component (must run inside React Router context)
+ * Internal Active Hooks Activator component. Path and title come from the site's own router.
  */
-function AnalyticsHooksActive() {
-  useAutoPageTracking()
-  useScrollTracking()
-  useEngagementTracking()
-  useOutboundTracking()
+function AnalyticsHooksActive({ path, title }: PageProps) {
+  useAutoPageTracking(path, title)
+  useScrollTracking(path)
+  useEngagementTracking(path)
+  useOutboundTracking(path)
   useGlobalErrorTracking()
 
   return null
 }
 
-interface AnalyticsProviderProps {
+interface AnalyticsProviderProps extends PageProps {
   children: ReactNode
 }
 
-export function AnalyticsProvider({ children }: AnalyticsProviderProps) {
+export function AnalyticsProvider({
+  children,
+  path,
+  title
+}: AnalyticsProviderProps) {
   const [consent, setConsent] = useState<CookiePreferences | null>(() =>
     getSavedConsent()
   )
@@ -128,7 +137,7 @@ export function AnalyticsProvider({ children }: AnalyticsProviderProps) {
 
   return (
     <AnalyticsContext.Provider value={value}>
-      <AnalyticsHooksActive />
+      <AnalyticsHooksActive path={path} title={title} />
       {children}
       {!hasResponded && showBanner && (
         <CookieConsentBanner

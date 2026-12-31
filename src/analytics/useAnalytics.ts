@@ -1,5 +1,4 @@
 import { useEffect, useRef, useCallback } from 'react'
-import { useLocation } from 'react-router-dom'
 import {
   logEvent,
   trackPageView,
@@ -21,12 +20,11 @@ import { hasAnalyticsConsent } from './consent'
 /**
  * Hook 1: Automatic Page View & Campaign Tracking on Route Change
  */
-export function useAutoPageTracking() {
-  const location = useLocation()
+export function useAutoPageTracking(path: string, title: string) {
   const lastPathnameRef = useRef<string | null>(null)
 
   useEffect(() => {
-    const currentPath = location.pathname + location.search
+    const currentPath = path + window.location.search
 
     // Prevent duplicate page view firing for the exact same path
     if (lastPathnameRef.current === currentPath) {
@@ -38,16 +36,15 @@ export function useAutoPageTracking() {
     captureCampaignParams()
 
     // Fire Page View event
-    trackPageView(document.title, location.pathname)
-  }, [location.pathname, location.search])
+    trackPageView(title, path)
+  }, [path, title])
 }
 
 /**
  * Hook 2: Scroll Depth Tracking (25%, 50%, 75%, 90%, 100%)
  * Uses passive scroll listeners, debouncing, and fires each threshold only once per route.
  */
-export function useScrollTracking() {
-  const location = useLocation()
+export function useScrollTracking(path: string) {
   const trackedDepthsRef = useRef<Set<number>>(new Set())
 
   useEffect(() => {
@@ -94,15 +91,13 @@ export function useScrollTracking() {
       window.removeEventListener('scroll', handleScroll)
       if (timeoutId) clearTimeout(timeoutId)
     }
-  }, [location.pathname])
+  }, [path])
 }
 
 /**
  * Hook 3: Engagement & Time on Page Tracking (30s, 60s, 120s, 300s)
  */
-export function useEngagementTracking() {
-  const location = useLocation()
-
+export function useEngagementTracking(path: string) {
   useEffect(() => {
     const startTime = Date.now()
     const timers: ReturnType<typeof setTimeout>[] = []
@@ -127,20 +122,16 @@ export function useEngagementTracking() {
       timers.forEach((timer) => clearTimeout(timer))
       const timeSpentSec = Math.round((Date.now() - startTime) / 1000)
       if (timeSpentSec >= 10 && import.meta.env.DEV) {
-        console.log(
-          `[Analytics] Time on ${location.pathname}: ${timeSpentSec}s`
-        )
+        console.log(`[Analytics] Time on ${path}: ${timeSpentSec}s`)
       }
     }
-  }, [location.pathname])
+  }, [path])
 }
 
 /**
  * Hook 4: Automatic Outbound Link Click Detection
  */
-export function useOutboundTracking() {
-  const location = useLocation()
-
+export function useOutboundTracking(path: string) {
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null
@@ -171,7 +162,7 @@ export function useOutboundTracking() {
           destination: href,
           text: text.trim(),
           section,
-          page: location.pathname
+          page: path
         })
       }
     }
@@ -182,7 +173,7 @@ export function useOutboundTracking() {
         capture: true
       })
     }
-  }, [location.pathname])
+  }, [path])
 }
 
 /**
