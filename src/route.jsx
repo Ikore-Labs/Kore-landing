@@ -42,7 +42,7 @@ export const TITLES = {
   ],
   team: [
     'Team and careers | Korè',
-    'Meet the founders and designer building Korè, the Nigerian farm produce marketplace, and find out how to join them.'
+    'Meet the co-founders and staff building Korè, the Nigerian farm produce marketplace, and find out how to join them.'
   ],
   privacy: [
     'Privacy policy | Korè',
