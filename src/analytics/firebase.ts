@@ -1,5 +1,7 @@
-import { initializeApp, getApps, type FirebaseApp } from 'firebase/app'
-import { getAnalytics, isSupported, type Analytics } from 'firebase/analytics'
+import type {
+  Analytics,
+  logEvent as firebaseLogEvent
+} from 'firebase/analytics'
 import { hasAnalyticsConsent, subscribeConsentChange } from './consent'
 
 /**
@@ -15,9 +17,13 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 }
 
-let firebaseAppInstance: FirebaseApp | null = null
-let analyticsInstance: Analytics | null = null
-let isInitializing = false
+/** Firebase's own code, plus the running Analytics it created. */
+export interface LoadedAnalytics {
+  analytics: Analytics
+  logEvent: typeof firebaseLogEvent
+}
+
+let loading: Promise<LoadedAnalytics | null> | null = null
 
 /**
  * Checks if valid Firebase credentials are provided in environment variables.
@@ -32,83 +38,63 @@ export function hasValidFirebaseConfig(): boolean {
 }
 
 /**
- * Singleton Firebase App initialization.
+ * Downloads and starts Firebase. Kept out of the main script, so people who have
+ * not accepted analytics never download it.
  */
-export function getFirebaseApp(): FirebaseApp | null {
-  if (typeof window === 'undefined') return null
+async function load(): Promise<LoadedAnalytics | null> {
+  const [{ initializeApp, getApps }, { getAnalytics, isSupported, logEvent }] =
+    await Promise.all([import('firebase/app'), import('firebase/analytics')])
 
-  if (!firebaseAppInstance) {
-    const existingApps = getApps()
-    if (existingApps.length > 0) {
-      firebaseAppInstance = existingApps[0]
-    } else if (hasValidFirebaseConfig()) {
-      try {
-        firebaseAppInstance = initializeApp(firebaseConfig)
-      } catch (err) {
-        console.error('[Firebase] Error initializing Firebase App:', err)
-      }
-    } else {
-      console.warn(
-        '[Firebase] Missing or placeholder environment variables. Set VITE_FIREBASE_API_KEY and VITE_FIREBASE_MEASUREMENT_ID in .env'
-      )
-    }
+  if (!(await isSupported())) {
+    console.warn(
+      '[Firebase Analytics] Analytics is not supported in this browser environment.'
+    )
+    return null
+  }
+  // Consent may have been withdrawn while the code was downloading.
+  if (!hasAnalyticsConsent()) {
+    loading = null
+    return null
   }
 
-  return firebaseAppInstance
+  const analytics = getAnalytics(getApps()[0] ?? initializeApp(firebaseConfig))
+  if (import.meta.env.DEV) {
+    console.log(
+      '[Firebase Analytics] Initialized successfully with GA4 Measurement ID:',
+      firebaseConfig.measurementId
+    )
+  }
+  return { analytics, logEvent }
 }
 
 /**
  * Singleton Firebase Analytics initialization — guarded by privacy consent & browser support.
+ * Events that arrive while it is starting wait for the same promise, so none are lost.
  */
-export async function getAnalyticsInstance(): Promise<Analytics | null> {
-  if (typeof window === 'undefined') return null
+export async function getAnalyticsInstance(): Promise<LoadedAnalytics | null> {
+  if (typeof window === 'undefined' || !hasAnalyticsConsent()) return null
 
-  // 1. Privacy Check: Never initialize Analytics if user hasn't granted consent
-  if (!hasAnalyticsConsent()) {
+  if (!hasValidFirebaseConfig()) {
+    console.warn(
+      '[Firebase] Missing or placeholder environment variables. Set VITE_FIREBASE_API_KEY and VITE_FIREBASE_MEASUREMENT_ID in .env'
+    )
     return null
   }
 
-  // 2. Return existing instance if already initialized
-  if (analyticsInstance) return analyticsInstance
-
-  // 3. Ensure Firebase App is initialized
-  const app = getFirebaseApp()
-  if (!app) return null
-
-  if (isInitializing) return null
-  isInitializing = true
-
-  try {
-    const supported = await isSupported()
-    if (supported) {
-      analyticsInstance = getAnalytics(app)
-      if (import.meta.env.DEV) {
-        console.log(
-          '[Firebase Analytics] Initialized successfully with GA4 Measurement ID:',
-          firebaseConfig.measurementId
-        )
-      }
-    } else {
-      console.warn(
-        '[Firebase Analytics] Analytics is not supported in this browser environment.'
-      )
-    }
-  } catch (err) {
+  loading ??= load().catch((err) => {
     console.error('[Firebase Analytics] Error initializing Analytics:', err)
-  } finally {
-    isInitializing = false
-  }
-
-  return analyticsInstance
+    // Lets the next event try again, for example after a dropped connection.
+    loading = null
+    return null
+  })
+  return loading
 }
 
 /**
  * Subscribe to consent changes to dynamically initialize Analytics as soon as user accepts consent.
  */
 if (typeof window !== 'undefined') {
-  subscribeConsentChange(async (prefs) => {
-    if (prefs.analytics && !analyticsInstance) {
-      await getAnalyticsInstance()
-    }
+  subscribeConsentChange((prefs) => {
+    if (prefs.analytics) getAnalyticsInstance()
   })
 }

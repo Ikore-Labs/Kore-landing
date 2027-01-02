@@ -1,6 +1,6 @@
 # Korè website
 
-React site, built with Vite. Pages: home, `/how-it-works`, `/sell`, `/buy`, `/faq`, `/drive`, `/story`, `/team`, `/privacy`, `/terms`, and `/get` after launch.
+React site, built with Vite. Pages: home, `/how-it-works`, `/sell`, `/buy`, `/areas`, `/faq`, `/drive`, `/story`, `/team`, `/privacy`, `/terms`, and `/get` after launch.
 
 ## Run it
 
@@ -50,7 +50,7 @@ Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`...). Each 
 
 ## Change the words
 
-- Home: `src/App.jsx`. Story and Team: `src/pages.jsx`. Launch screens: `src/launch.jsx`. Drivers: `src/drive.jsx`. How it works, Sell and Buy: `src/guides.jsx`. Questions: `src/faq.js`.
+- Home: `src/App.jsx`. Story and Team: `src/pages.jsx`. Launch screens: `src/launch.jsx`. Drivers: `src/drive.jsx`. How it works, Sell, Buy and Where we deliver: `src/guides.jsx`. Questions: `src/faq.js`.
 - Terms and Privacy: `src/content`. The wording is copied exactly from your live site, version 2.0.
 - Colours and layout: `src/styles.css`, `src/pages.css`, `src/launch.css`.
 

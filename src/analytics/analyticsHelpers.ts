@@ -1,4 +1,3 @@
-import { logEvent as firebaseLogEvent } from 'firebase/analytics'
 import { getAnalyticsInstance } from './firebase'
 import { hasAnalyticsConsent } from './consent'
 import { getDeviceInfo } from './device'
@@ -78,9 +77,10 @@ export async function logEvent(
   }
 
   try {
-    const analytics = await getAnalyticsInstance()
-    if (analytics) {
-      firebaseLogEvent(analytics, eventName, fullPayload)
+    const firebase = await getAnalyticsInstance()
+    // Checked again, in case consent was withdrawn while Firebase was loading.
+    if (firebase && hasAnalyticsConsent()) {
+      firebase.logEvent(firebase.analytics, eventName, fullPayload)
     }
   } catch (err) {
     console.error(`[GA4 Error] Failed to log event "${eventName}":`, err)
