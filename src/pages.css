@@ -38,6 +38,208 @@
 .why {
   padding-block: clamp(64px, 8vw, 120px);
 }
+.group {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.staff {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+.staff .in > ul {
+  list-style: none;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+}
+.mate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 14px 20px;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 6px 22px #0f2c2014;
+  transition: box-shadow 0.3s var(--ease);
+}
+.mate:hover {
+  box-shadow: 0 18px 44px #0f2c2029;
+}
+.mate > :not(.face, dialog) {
+  margin-inline: 10px;
+}
+.face {
+  align-self: stretch;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.face img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+.mate:hover .face img {
+  transform: scale(1.04);
+}
+.dept {
+  margin-top: 18px;
+  padding: 5px 13px 6px;
+  border-radius: 16px;
+  background: #e6efe9;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.mate > h3 {
+  margin-block: 14px 4px;
+  font-weight: 800;
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.mate > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: auto;
+  padding: 12px 0 0;
+  border: 0;
+  background: none;
+  font-weight: 800;
+  cursor: pointer;
+}
+.mate > button svg {
+  width: 15px;
+  color: var(--y);
+}
+/* The whole card opens the profile. */
+.mate > button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 32px;
+}
+.mate > button:focus-visible {
+  outline: none;
+}
+.mate > button:focus-visible::after {
+  outline: 3px solid var(--m);
+  outline-offset: 3px;
+}
+.mate dialog {
+  width: min(860px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  background: var(--c);
+  color: var(--g);
+  overflow: hidden;
+}
+.mate dialog[open] {
+  display: flex;
+}
+.mate dialog::backdrop {
+  background: #0f2c20cc;
+}
+html:has(.mate dialog[open]) {
+  overflow: hidden;
+}
+.sheet {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(18px, 3.4vw, 40px);
+}
+.shut {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  height: 0;
+}
+.shut button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--g);
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+.sheet :focus-visible {
+  outline-color: var(--m);
+}
+.who {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+  margin-bottom: 30px;
+}
+.who img {
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+}
+.who h2 {
+  margin: 48px 0 10px;
+  font-size: clamp(30px, 3.6vw, 42px);
+}
+.who dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 18px;
+  margin: 16px 0 0;
+}
+.who dt {
+  color: #4b6a5c;
+}
+.who dd {
+  margin: 0;
+}
+/* One person on their own gets a wide card. Two or more share the grid. */
+@media (min-width: 760px) {
+  .mate:only-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto 1fr;
+    justify-items: start;
+    column-gap: 30px;
+    max-width: 900px;
+    padding: 16px;
+  }
+  .mate:only-child .face {
+    grid-row: 1 / -1;
+  }
+  .mate:only-child > :not(.face, dialog) {
+    grid-column: 2;
+  }
+  .mate:only-child .dept {
+    align-self: end;
+  }
+  .mate:only-child > h3 {
+    font-size: 36px;
+  }
+  .mate:only-child > button {
+    margin-top: 0;
+    align-self: start;
+  }
+}
+@media (max-width: 680px) {
+  .who {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .who h2 {
+    margin-top: 0;
+  }
+}
 .why .two {
   align-items: start;
 }
@@ -307,7 +509,11 @@ tbody th {
 .person .two {
   align-items: start;
 }
-.person h2 {
+.person h3 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
   font-size: clamp(34px, 3.8vw, 54px);
   margin: 30px 0 10px;
 }
@@ -330,31 +536,32 @@ tbody th {
   font-size: 20px;
   line-height: 1.5;
 }
-.person h3 {
+.bio h3,
+.bio h4 {
   font-weight: 800;
   font-size: 24px;
   margin: 34px 0 14px;
 }
-.person ul,
+.bio ul,
 .text ul {
   list-style: none;
   display: grid;
   gap: 12px;
 }
-.person li,
+.bio li,
 .text li {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 14px;
 }
-.person li svg {
+.bio li svg {
   width: 20px;
   margin-top: 6px;
 }
 .person.gold li svg {
   color: #fff;
 }
-.person.cream li svg,
+.mate li svg,
 .text li svg {
   color: var(--y);
 }
