@@ -81,7 +81,7 @@ function Phone({ s, className = '' }) {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           poster={img(s.s)}
           src={img(s.v)}
           aria-label={s.a}
@@ -145,6 +145,7 @@ function Steps() {
                   key={s.id}
                   src={img(s.s)}
                   alt=""
+                  loading="lazy"
                   className={i === on ? 'on' : ''}
                 />
               )
@@ -176,7 +177,7 @@ function StageVideo({ s, on }) {
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       poster={img(s.s)}
       src={img(s.v)}
       className={on ? 'on' : ''}
@@ -505,13 +506,13 @@ function Join({ role, setRole }) {
 }
 
 const NAV = [
-  ['How it works', '#how'],
-  ['Sellers', '#sellers'],
-  ['Kitchens', '#kitchens'],
+  ['How it works', 'how-it-works'],
+  ['Sellers', 'sell'],
+  ['Kitchens', 'buy'],
   ['Drivers', 'drive'],
   ['Story', 'story'],
   ['Team', 'team'],
-  ['Questions', '#questions']
+  ['Questions', 'faq']
 ]
 
 const place = (to) => (to.startsWith('#') ? to : `/${to}`)
@@ -591,6 +592,7 @@ function Footer() {
             <A to="sell">For farmers and sellers</A>
             <A to="buy">For homes and kitchens</A>
             <A to="drive">For drivers</A>
+            <A to="areas">Where we deliver</A>
             <A to="faq">Questions</A>
           </div>
           <div>
@@ -862,23 +864,30 @@ export default function App({ page: first }) {
           {page === '' && <Home role={role} setRole={setRole} />}
           {page === 'how-it-works' && (
             <>
-              <Intro page={page} />
+              <Intro page={page} join={() => {}} />
               <Steps />
               <Code />
             </>
           )}
           {page === 'sell' && (
             <>
-              <Intro page={page} />
+              <Intro page={page} join={() => setRole('farmer')} />
               <Door d={DOORS[0]} setRole={setRole} />
               <Facts page={page} />
             </>
           )}
           {page === 'buy' && (
             <>
-              <Intro page={page} />
+              <Intro page={page} join={() => setRole('household')} />
               <Door d={DOORS[1]} setRole={setRole} />
               <Facts page={page} />
+            </>
+          )}
+          {page === 'areas' && (
+            <>
+              <Intro page={page} join={() => {}} />
+              <Facts page={page} />
+              <DriveBand />
             </>
           )}
           {page === 'faq' && (

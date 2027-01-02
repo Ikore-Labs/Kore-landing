@@ -13,23 +13,27 @@ export const TITLES = {
     `Korè (Kore) is a Nigerian online marketplace for fresh farm produce. Fill one cart from several farms and follow it live to your gate.${SOON}`
   ],
   'how-it-works': [
-    'How it works: order fresh farm produce | Korè',
+    'How Korè works | Order fresh farm produce',
     'Pick your food, mix farms in one cart, pay online, watch it travel and check it at your gate. See how ordering on Korè works.'
   ],
   sell: [
-    'Sell farm produce online in Nigeria | Korè',
+    'Sell on Korè | Sell farm produce online in Nigeria',
     `Farmers, wholesalers and traders: set your own price and sell to homes, restaurants and shops. Joining Korè is free.${SOON}`
   ],
   buy: [
-    'Buy fresh farm produce online in Nigeria | Korè',
+    'Buy on Korè | Fresh farm produce online in Nigeria',
     `Tomatoes, peppers, yams, grains and more, straight from Nigerian farms. Buy small or in bulk, starting in Lagos and Ogun.${SOON}`
   ],
+  areas: [
+    'Where we deliver | Farm produce in Lagos and Ogun',
+    `Korè brings fresh farm produce to homes, restaurants and shops in Lagos and Ogun first. See how delivery works.${SOON}`
+  ],
   faq: [
-    'Questions and answers | Korè',
+    'Questions about Korè',
     'What Korè costs, where it works, how fresh the food is, when sellers get paid and what to do if something goes wrong.'
   ],
   drive: [
-    'Deliver with your bike, keke, van or truck | Korè',
+    'Drive with Korè | Bike, keke, van or truck',
     'Deliver fresh food with your bike, keke, van or truck. Sign up as a Korè delivery partner in Lagos and Ogun.'
   ],
   story: [
