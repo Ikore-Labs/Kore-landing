@@ -32,6 +32,7 @@
   --m: #3fa97e;
   --m2: #9ad6bc;
   --c: #f7f6f0;
+  --bar: 92px;
   --ease: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 * {
@@ -40,7 +41,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px));
 }
 body {
   margin: 0;
@@ -204,37 +205,6 @@ input {
   cursor: default;
   transform: none;
 }
-.nav {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 10;
-  background: var(--g);
-  color: #fff;
-}
-.nav .in {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  min-height: 72px;
-}
-.nav svg {
-  height: 38px;
-  width: auto;
-  display: block;
-}
-.nav nav {
-  display: flex;
-  gap: 26px;
-  margin-left: auto;
-  font-size: 17px;
-}
-.nav nav a {
-  text-decoration: none;
-  padding: 10px 0;
-}
-.nav nav a:hover {
-  color: var(--y2);
-}
 .hero {
   overflow: hidden;
 }
@@ -242,7 +212,7 @@ input {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   align-items: center;
-  min-height: min(860px, calc(100svh - 72px));
+  min-height: min(860px, calc(100svh - var(--bar)));
   gap: 2vw;
 }
 .pitch {
@@ -335,8 +305,8 @@ input {
 }
 .stage {
   position: sticky;
-  top: 72px;
-  height: calc(100svh - 72px);
+  top: var(--bar);
+  height: calc(100svh - var(--bar));
   display: grid;
   grid-template-columns: auto auto;
   justify-content: center;
@@ -700,13 +670,12 @@ footer svg {
   height: auto;
   margin-bottom: 36px;
 }
+@media (max-width: 480px) {
+  :root {
+    --bar: 74px;
+  }
+}
 @media (max-width: 860px) {
-  .nav nav {
-    display: none;
-  }
-  .nav .btn {
-    margin-left: auto;
-  }
   .two,
   .faq .two,
   .hero .in {

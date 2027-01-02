@@ -367,9 +367,9 @@ tbody th {
 }
 .legal nav {
   position: sticky;
-  top: 96px;
+  top: calc(var(--bar) + 12px);
   align-self: start;
-  max-height: calc(100svh - 120px);
+  max-height: calc(100svh - var(--bar) - 36px);
   overflow: auto;
   font-size: 16px;
 }
@@ -437,35 +437,6 @@ address span:first-child,
   font-weight: 800;
 }
 
-.burger {
-  display: none;
-  align-items: center;
-  gap: 4px;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font-weight: 800;
-  min-height: 48px;
-  padding: 6px 0 6px 8px;
-}
-.nav .burger svg {
-  width: 16px;
-  height: auto;
-  color: var(--y);
-}
-.nav .burger svg + svg {
-  transform: scaleX(-1);
-  margin-left: -3px;
-}
-.burger span {
-  margin-left: 6px;
-}
-.nav .drawer {
-  display: none;
-}
-.nav [aria-current] {
-  color: var(--y2);
-}
 .cols {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -505,10 +476,6 @@ address span:first-child,
 }
 
 @media (max-width: 1000px) {
-  .nav nav {
-    gap: 18px;
-    font-size: 16px;
-  }
   .four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -537,24 +504,6 @@ address span:first-child,
   .cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .burger {
-    display: flex;
-  }
-  .nav .in {
-    gap: 12px;
-  }
-  .nav .drawer:not([hidden]) {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    padding: 4px max(5vw, 18px) 22px;
-    font-size: 26px;
-    font-weight: 800;
-  }
-  .nav .drawer a {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--g2);
-  }
   th,
   td {
     padding-right: 10px;
@@ -566,9 +515,5 @@ address span:first-child,
 @media (max-width: 480px) {
   .four {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .nav .btn.small {
-    font-size: 15px;
-    padding-inline: 14px;
   }
 }
