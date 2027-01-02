@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { CONFIG } from './config.js'
+import { useAnalytics } from './analytics/useAnalytics'
 import { Accent, Crop } from './art.jsx'
 import { A } from './route.jsx'
 import { JOIN, LAUNCHED } from './launch.jsx'
@@ -309,6 +311,8 @@ export function Story() {
 
 /* ---------- Team ---------- */
 
+// People with `t`, their department, are staff. They show as cards, below the co-founders.
+// To add someone, copy an entry, change the details and put their photo in public/img.
 export const FOLK = [
   {
     c: 'gold',
@@ -361,10 +365,10 @@ export const FOLK = [
     ]
   },
   {
-    c: 'cream',
     i: 'opeyemi.webp',
     n: 'Opeyemi Adebayo Ososanya',
-    r: 'Founding Product Designer',
+    r: 'Head of Creatives and Design',
+    t: 'Creatives and Design',
     w: 'Abuja, Nigeria',
     l: [
       ['Email', 'mailto:opeyemiadebayosk@gmail.com'],
@@ -372,7 +376,7 @@ export const FOLK = [
       ['Behance', 'https://www.behance.net/opeyemiososanya']
     ],
     p: [
-      'As Korè’s Founding Product Designer, Opeyemi built the brand’s identity from the ground up, from the original logo and typography to promotional flyers and the brand guidelines that define the company’s voice today.',
+      'As Korè’s Head of Creatives and Design, Opeyemi built the brand’s identity from the ground up, from the original logo and typography to promotional flyers and the brand guidelines that define the company’s voice today.',
       'He leads UI and UX design across Korè’s digital products, from the landing page to the desktop and mobile apps. His focus is turning complex agricultural trade into clean, accessible and empowering interfaces for farmers, traders and partners.'
     ],
     q: 'Good design is the bridge between a powerful idea and the people who need it most. My goal is to make Korè feel immediately trustworthy, intuitive, and built for growth.',
@@ -385,6 +389,97 @@ export const FOLK = [
     ]
   }
 ]
+
+const FOUNDERS = FOLK.filter((f) => !f.t)
+const STAFF = FOLK.filter((f) => f.t)
+const idOf = (f) => f.i.replace('.webp', '')
+
+const Links = ({ f }) => (
+  <p className="links">
+    {f.l.map(([t, u]) => (
+      <a key={t} href={u}>
+        {t}
+      </a>
+    ))}
+  </p>
+)
+
+const Bio = ({ f, h: H }) => (
+  <div className="bio">
+    {f.p.map((x) => (
+      <p key={x}>{x}</p>
+    ))}
+    <blockquote>{f.q}</blockquote>
+    <H>What {f.n.split(' ')[0]} does</H>
+    <ul>
+      {f.d.map((x) => (
+        <li key={x}>
+          <Accent />
+          {x}
+        </li>
+      ))}
+    </ul>
+  </div>
+)
+
+function Staff({ f }) {
+  const box = useRef(null)
+  const { trackCTA } = useAnalytics()
+  const id = idOf(f)
+  const show = () => {
+    trackCTA({ button_name: `View profile: ${f.n}`, section: 'team_staff' })
+    box.current.showModal()
+  }
+  return (
+    <li id={id} className="mate">
+      <div className="face">
+        <img src={img(f.i)} alt={f.n} width="900" height="674" loading="lazy" />
+      </div>
+      <p className="dept">{f.t}</p>
+      <h3>{f.n}</h3>
+      <p>{f.r}</p>
+      <button type="button" aria-haspopup="dialog" onClick={show}>
+        View profile
+        <Accent />
+      </button>
+      {/* A click on the dialog itself, not its content, is a click outside the card. */}
+      <dialog
+        ref={box}
+        aria-labelledby={`${id}-name`}
+        onClick={(e) => e.target === box.current && box.current.close()}
+      >
+        <div className="sheet">
+          <div className="shut">
+            <button type="button" onClick={() => box.current.close()}>
+              Close
+            </button>
+          </div>
+          <div className="who">
+            <img
+              src={img(f.i)}
+              alt=""
+              width="900"
+              height="674"
+              loading="lazy"
+            />
+            <div>
+              <h2 id={`${id}-name`}>{f.n}</h2>
+              <p className="role">{f.r}</p>
+              <dl>
+                <dt>Department</dt>
+                <dd>{f.t}</dd>
+                <dt>Location</dt>
+                <dd>{f.w}</dd>
+              </dl>
+              <Links f={f} />
+            </div>
+          </div>
+          <Bio f={f} h="h3" />
+        </div>
+      </dialog>
+    </li>
+  )
+}
 
 export function People() {
   return (
@@ -402,42 +497,37 @@ export function People() {
           <Crop name="pineapple" />
         </div>
       </section>
-      {FOLK.map((f) => (
-        <article key={f.n} className={`person ${f.c}`}>
+      <section className="group white">
+        <div className="in">
+          <h2>The co-founders.</h2>
+        </div>
+      </section>
+      {FOUNDERS.map((f) => (
+        <article key={f.n} id={idOf(f)} className={`person ${f.c}`}>
           <div className="in two">
             <div>
               <div className="cut">
                 <img src={img(f.i)} alt={f.n} width="900" height="674" />
               </div>
-              <h2>{f.n}</h2>
+              <h3>{f.n}</h3>
               <p className="role">{f.r}</p>
               <p>{f.w}</p>
-              <p className="links">
-                {f.l.map(([t, u]) => (
-                  <a key={t} href={u}>
-                    {t}
-                  </a>
-                ))}
-              </p>
+              <Links f={f} />
             </div>
-            <div className="bio">
-              {f.p.map((x) => (
-                <p key={x}>{x}</p>
-              ))}
-              <blockquote>{f.q}</blockquote>
-              <h3>What {f.n.split(' ')[0]} does</h3>
-              <ul>
-                {f.d.map((x) => (
-                  <li key={x}>
-                    <Accent />
-                    {x}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <Bio f={f} h="h4" />
           </div>
         </article>
       ))}
+      <section id="staff" className="staff cream">
+        <div className="in">
+          <h2>The team.</h2>
+          <ul>
+            {STAFF.map((f) => (
+              <Staff key={f.n} f={f} />
+            ))}
+          </ul>
+        </div>
+      </section>
       <section id="careers" className="next green">
         <div className="in">
           <h2>Want to build with us?</h2>

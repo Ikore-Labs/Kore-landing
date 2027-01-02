@@ -306,7 +306,7 @@ const TEAM = [
     'toluwanimi.webp'
   ],
   ['Samuel Ayomide', 'Co-founder and Chief Technology Officer', 'samuel.webp'],
-  ['Opeyemi Adebayo Ososanya', 'Founding Product Designer', 'opeyemi.webp']
+  ['Opeyemi Adebayo Ososanya', 'Head of Creatives and Design', 'opeyemi.webp']
 ]
 
 // How many people have joined, straight from the waitlist. Hidden if it cannot be read.
