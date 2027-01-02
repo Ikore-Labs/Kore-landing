@@ -11,6 +11,7 @@ import { Accent, Crop, LivingWeave, Logo } from './art.jsx'
 import { A, titleOf, useRoute } from './route.jsx'
 import { ABOUT, FAQ } from './faq.js'
 import { Facts, Intro, Missing } from './guides.jsx'
+import { Header, place } from './header.jsx'
 import { Apps, GetPage, JOIN, LAUNCHED, LaunchHero } from './launch.jsx'
 import { Legal, People, Story } from './pages.jsx'
 import { Drive, DriveBand } from './drive.jsx'
@@ -502,80 +503,6 @@ function Join({ role, setRole }) {
         </form>
       </div>
     </section>
-  )
-}
-
-const NAV = [
-  ['How it works', 'how-it-works'],
-  ['Sellers', 'sell'],
-  ['Kitchens', 'buy'],
-  ['Drivers', 'drive'],
-  ['Story', 'story'],
-  ['Team', 'team'],
-  ['Questions', 'faq']
-]
-
-const place = (to) => (to.startsWith('#') ? to : `/${to}`)
-
-function Header({ page }) {
-  const [open, setOpen] = useState(false)
-  const close = () => setOpen(false)
-  const { trackCTA } = useAnalytics()
-  const go = (section, name, to) => {
-    trackCTA({ button_name: name, section, destination: place(to) })
-    close()
-  }
-  const links = (section) =>
-    NAV.map(([t, to]) => (
-      <A
-        key={t}
-        to={to}
-        onClick={() => go(section, t, to)}
-        aria-current={to === page ? 'page' : undefined}
-      >
-        {t}
-      </A>
-    ))
-  return (
-    <header className="nav">
-      <div className="in">
-        <A to="" aria-label="Korè home" onClick={close}>
-          <Logo />
-        </A>
-        <nav aria-label="Main">{links('desktop_navigation')}</nav>
-        {page === 'drive' ? (
-          <A
-            className="btn small"
-            to="#signup"
-            onClick={() => go('header', 'Sign up', '#signup')}
-          >
-            Sign up
-          </A>
-        ) : (
-          <A
-            className="btn small"
-            to={JOIN.to}
-            onClick={() => go('header', JOIN.text, JOIN.to)}
-          >
-            {JOIN.text}
-          </A>
-        )}
-        <button
-          type="button"
-          className="burger"
-          aria-expanded={open}
-          aria-controls="menu"
-          onClick={() => setOpen(!open)}
-        >
-          <Accent />
-          <Accent />
-          <span>{open ? 'Close' : 'Menu'}</span>
-        </button>
-      </div>
-      <nav id="menu" className="drawer" aria-label="Menu" hidden={!open}>
-        {links('mobile_navigation')}
-      </nav>
-    </header>
   )
 }
 

@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 3vw;
   align-items: center;
-  min-height: min(860px, calc(100svh - 72px));
+  min-height: min(860px, calc(100svh - var(--bar)));
 }
 .live .pitch .lead {
   color: inherit;

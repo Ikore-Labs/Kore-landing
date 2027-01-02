@@ -4,6 +4,7 @@ import './styles.css'
 import './pages.css'
 import './drive.css'
 import './launch.css'
+import './header.css'
 
 const root = document.getElementById('root')
 if (root.firstElementChild) hydrateRoot(root, <App />)
