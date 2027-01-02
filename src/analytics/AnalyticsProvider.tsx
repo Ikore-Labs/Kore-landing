@@ -15,7 +15,7 @@ import {
   ACCEPT_ALL_CONSENT,
   REJECT_ALL_CONSENT
 } from './consent'
-import { getFirebaseApp, getAnalyticsInstance } from './firebase'
+import { getAnalyticsInstance } from './firebase'
 import {
   useAutoPageTracking,
   useScrollTracking,
@@ -80,7 +80,6 @@ export function AnalyticsProvider({
   // 1. Initialize Google Consent Mode v2 early (defaults to denied for analytics/ad storage)
   useEffect(() => {
     initGoogleConsentModeV2()
-    getFirebaseApp()
     if (getSavedConsent()?.analytics) {
       getAnalyticsInstance()
     }

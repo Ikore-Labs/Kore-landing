@@ -15,6 +15,7 @@ const CRUMB = {
   'how-it-works': 'How it works',
   sell: 'Sell on Korè',
   buy: 'Buy on Korè',
+  areas: 'Where we deliver',
   faq: 'Questions',
   drive: 'Drive with Korè',
   story: 'Our story',

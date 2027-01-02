@@ -1,4 +1,5 @@
 import { Accent, Crop } from './art.jsx'
+import { JOIN, LAUNCHED } from './launch.jsx'
 import { A } from './route.jsx'
 
 // Pages for people who arrive from a search: how it works, selling, buying and questions.
@@ -62,6 +63,34 @@ export const GUIDES = {
       ]
     ]
   },
+  areas: {
+    h: 'Fresh farm food in Lagos and Ogun.',
+    p: LAUNCHED
+      ? 'Korè delivers in Lagos and Ogun. More areas will follow.'
+      : 'Korè opens in Lagos and Ogun first. More areas will follow.',
+    crop: 'pineapple',
+    facts: [
+      'What to know about delivery.',
+      [
+        ['Where we start', 'Lagos and Ogun.'],
+        [
+          'Somewhere else?',
+          LAUNCHED
+            ? 'More areas will follow. Message us on WhatsApp and tell us where you are.'
+            : 'Join the waitlist with your town or area. We will tell you the moment Korè opens there.'
+        ],
+        ['How long it takes', 'Get your food within 24 to 48 hours.'],
+        [
+          'What delivery costs',
+          'You see the delivery fee and platform fee before you pay.'
+        ],
+        [
+          'Where your order is',
+          'Follow it live on the map, from the farm road to your gate.'
+        ]
+      ]
+    ]
+  },
   faq: {
     h: 'Questions about Korè.',
     p: 'Straight answers on buying, selling, prices and delivery.',
@@ -69,12 +98,19 @@ export const GUIDES = {
   }
 }
 
-export const Intro = ({ page }) => (
+export const Intro = ({ page, join }) => (
   <section className="open green">
     <div className="in two">
       <div>
         <h1>{GUIDES[page].h}</h1>
         <p className="lead">{GUIDES[page].p}</p>
+        {join && (
+          <div className="row">
+            <A className="btn" to={JOIN.to} onClick={join}>
+              {JOIN.text}
+            </A>
+          </div>
+        )}
       </div>
       <Crop name={GUIDES[page].crop} />
     </div>
